@@ -5,6 +5,5 @@ This is currently work in progress, so some areas might be missing or incomplete
 
 # Table of Contents
 
--
 - [User Guide](user-guide.md)
 - [Technical Guide](technical-guide.md)
