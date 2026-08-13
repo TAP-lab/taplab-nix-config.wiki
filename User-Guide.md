@@ -4,7 +4,7 @@ This section provides an overview of all the features of this NixOS configuratio
 
 ## Overview
 
-NixOS is a Linux distribution based on the Nix package manager. This allows the entire system to be defined in a single configuration file, or set of files in this case.
+NixOS is a Linux distribution based on the Nix package manager and language. This allows the entire system to be defined in a single configuration file, or set of files in this case.
 The advantage of this approach is that it allows for a reproducible setup to be easily shared and deployed across multiple machines, with mininmal user intervention required.
 This is useful for the TAP-lab laptops, as they can all be set to use the same stable configuration, ensuring that the users have consistent access to the software and tools they require.
 
@@ -42,13 +42,11 @@ The credentials setup script can be run as follows:
     - The mema network share credentials.
     - TAP-lab minecraft account credentials.
     - The Microsoft Edge browser configuration with the TAP-lab account.
+    - The OrcaSlicer configuration.
 4. After the script finishes, all of these services should be set up.
 
 ## Updating/Rebuilding the system
 
-The laptops should be regularly updated to ensure they are running the most recent versions of this configuration, and have all the latest software updates. This can be done by running the following command in the terminal:
-``` sh
-nrs -u
-```
-This will pull the latest changes from this repo, and build the system configuration accordingly. NixOS stores all previous versions of the system, even when they are not used anymore. This can take up a lot of disk space over time, so after the update is successful, it is a good idea to run `ncg` to clean up all the old generations of the system that are no longer needed.
+The system should automatically update itself using the auto update service, however it can also be manually updated by running `nrs` in the terminal.
 
+This will pull the latest changes from this repo, and build the system configuration accordingly. NixOS stores all previous versions of the system, even when they are not used anymore. This can take up a lot of disk space over time, so adding the `-g` flag to `nrs` will clean up all the old generations of the system that are no longer needed after a successful update. You can also run `ncg` to run the garbage collection by itself.
